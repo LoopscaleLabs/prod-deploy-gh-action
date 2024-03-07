@@ -111,7 +111,7 @@ runs:
       shell: bash
     
     - name: Squads Program Upgrade
-      uses: bridgesplit/squads-program-upgrade@v1.0.0
+      uses: bridgesplit/squads-program-upgrade@v1.0.1
       with:
         network-url: ${{ inputs.rpc }}
         program-multisig: ${{ inputs.multisig_pda }}
