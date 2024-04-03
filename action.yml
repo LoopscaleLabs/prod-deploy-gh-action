@@ -9,8 +9,8 @@ inputs:
     description: 'program PID'
     required: true
     type: string
-  pid_env_var:
-    description: 'program PID env var'
+  feature:
+    description: 'Program feature to build off'
     required: true
     type: string
   program_name:
@@ -50,8 +50,7 @@ runs:
       with:
         ssh_private_key: ${{ inputs.ssh_private_key }}
         rpc: ${{ inputs.rpc }}
-        pid: ${{ inputs.pid }}
-        pid_env_var: ${{ inputs.pid_env_var }}
+        feature: ${{ inputs.feature }}
 
     - run: solana-keygen new -o buffer-keypair --no-bip39-passphrase
       name: Gen Buffer KP
