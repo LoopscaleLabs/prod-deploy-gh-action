@@ -46,7 +46,7 @@ runs:
   using: 'composite'
   steps:
     - name: Setup program
-      uses: bridgesplit/anchor-setup-gh-action@v1.0.8
+      uses: LoopscaleLabs/anchor-setup-gh-action@3d37275158ef92679f45e0c56f0893631016b4bd # v1.0.8
       with:
         ssh_private_key: ${{ inputs.ssh_private_key }}
         rpc: ${{ inputs.rpc }}
@@ -76,7 +76,7 @@ runs:
         KEYPAIR: ${{ inputs.kp }}
   
     - name: Buffer Deploy
-      uses: nick-invision/retry@v2
+      uses: nick-fields/retry@14672906e672a08bd6eeb15720e9ed3ce869cdd4 # v2
       with:
         timeout_minutes: 30
         max_attempts: 10
@@ -96,7 +96,7 @@ runs:
       shell: bash
       
     - name: Transfer buffer to authority
-      uses: nick-invision/retry@v2
+      uses: nick-fields/retry@14672906e672a08bd6eeb15720e9ed3ce869cdd4 # v2
       with:
         timeout_minutes: 10
         max_attempts: 10
@@ -111,7 +111,7 @@ runs:
       shell: bash
     
     - name: Squads Program Upgrade
-      uses: bridgesplit/squads-program-upgrade@v1.0.2
+      uses: LoopscaleLabs/squads-program-upgrade@9b35e5586ce63a08d6c1f9f19c4e3ecca73ae8fb # v1.0.2
       with:
         network-url: ${{ inputs.rpc }}
         program-multisig: ${{ inputs.multisig_pda }}
